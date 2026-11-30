@@ -357,6 +357,7 @@ function configurar() {
   a.getRange('A:A').setNumberFormat('@');
   a.getRange(2, COL.whatsapp, a.getMaxRows() - 1, 1).setNumberFormat('@');
   a.getRange(2, COL.recebido_em, a.getMaxRows() - 1, 1).setNumberFormat('dd/MM/yyyy HH:mm');
+  a.getRange(2, COL.email_enviado_em, a.getMaxRows() - 1, 1).setNumberFormat('dd/MM/yyyy HH:mm');
   const e = aba_(ABA_ERROS); if (e.getLastRow() === 0) e.appendRow(['quando', 'onde', 'erro']);
   const s = aba_(ABA_SAIR); if (s.getLastRow() === 0) s.appendRow(['quando', 'email']);
   aba_(ABA_TEXTOS).hideSheet();
