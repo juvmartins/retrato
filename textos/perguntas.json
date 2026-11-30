@@ -1,0 +1,248 @@
+{
+  "versao": "2026-11-30b",
+  "nota": "Perguntas, opções e textos da interface (aprovados pela Ju em 29 e 30/11; ficha técnica, seções 6 e 8). Nos títulos, o que está entre *asteriscos* aparece em itálico. A ordem das opções das perguntas 6, 7 e 8 decide o bloco do Retrato: não troque a ordem.",
+  "interface": {
+    "abertura_titulo": "Responda e receba seu *Retrato do dinheiro*",
+    "abertura_apoio": "Perguntas sobre como o dinheiro anda hoje. Suas respostas ajudam a gente a fazer conteúdos mais próximos do que você vive. No fim, você recebe o seu Retrato do dinheiro, na tela e por e-mail.",
+    "abertura_notinha": [
+      [
+        "Perguntas",
+        "11"
+      ],
+      [
+        "Tempo",
+        "3 min"
+      ],
+      [
+        "CPF ou dados de banco",
+        "não pedimos"
+      ],
+      [
+        "Retrato",
+        "tela + e-mail"
+      ]
+    ],
+    "abertura_confirmacao": "Confirmo que tenho 18 anos ou mais",
+    "aviso": "Conteúdo educativo. Não é recomendação de investimento nem substitui terapia.",
+    "botao_comecar": "Começar",
+    "botao_continuar": "Continuar",
+    "botao_pular": "Pular esta pergunta",
+    "botao_enviar": "Ver meu Retrato",
+    "botao_enviando": "Enviando…",
+    "botao_tentar": "Tentar de novo",
+    "botao_voltar": "Voltar",
+    "selo_opcional": "Opcional",
+    "separador_ou": "ou",
+    "contato_titulo": "Para onde enviamos o seu *Retrato?*",
+    "contato_contador": "Fim",
+    "contato_nome": "Seu primeiro nome",
+    "contato_email": "E-mail",
+    "contato_email_ajuda": "Usamos para te enviar o Retrato.",
+    "contato_whatsapp": "WhatsApp",
+    "contato_whatsapp_opcional": "(opcional)",
+    "contato_whatsapp_exemplo": "(DDD) 9 0000-0000",
+    "contato_novidades": "Quero receber novidades da Mais do que a Conta por e-mail e WhatsApp.",
+    "enviando_titulo": "Montando o seu *Retrato*",
+    "enviando_texto": "Enviando suas respostas. Não feche esta página.",
+    "enviando_copia": "Uma cópia vai para {email}",
+    "sem_internet_titulo": "Sem internet *agora*",
+    "sem_internet_texto": "Suas respostas não foram enviadas, mas continuam guardadas aqui. Quando a internet voltar, toque em Tentar de novo.",
+    "retrato_topo": "Resultado do formulário",
+    "retrato_titulo": "Seu Retrato *do dinheiro*",
+    "retrato_faixa": "Uma cópia foi para {email}. Se não aparecer, olhe o spam e a aba Promoções.",
+    "retrato_lateral": "Suas 3 respostas",
+    "retrato_sua_resposta": "Sua resposta",
+    "retrato_passo": "Um passo pequeno",
+    "prototipo": "Protótipo para teste: nada é salvo e nenhum e-mail é enviado."
+  },
+  "erros": {
+    "confirmacao": "Para começar, confirme que tem 18 anos ou mais.",
+    "unica": "Escolha uma opção para continuar.",
+    "varias": "Marque pelo menos uma opção.",
+    "nome": "Escreva seu primeiro nome.",
+    "email_vazio": "Escreva seu e-mail para receber o Retrato.",
+    "email_invalido": "Confira o e-mail: parece que falta alguma parte, como o @."
+  },
+  "perguntas": [
+    {
+      "id": "p2",
+      "numero": 2,
+      "tipo": "unica",
+      "obrigatoria": true,
+      "titulo": "Quantos anos *você tem?*",
+      "opcoes": [
+        "18 a 24",
+        "25 a 34",
+        "35 a 45",
+        "46 a 59",
+        "60 ou mais"
+      ]
+    },
+    {
+      "id": "p3",
+      "numero": 3,
+      "tipo": "unica",
+      "obrigatoria": true,
+      "titulo": "Como você *se identifica?*",
+      "opcoes": [
+        "Mulher",
+        "Homem",
+        "Pessoa não binária",
+        "Prefiro não dizer"
+      ]
+    },
+    {
+      "id": "p4",
+      "numero": 4,
+      "tipo": "unica",
+      "obrigatoria": true,
+      "titulo": "Em que região *você mora?*",
+      "opcoes": [
+        "Norte",
+        "Nordeste",
+        "Centro-Oeste",
+        "Sudeste",
+        "Sul",
+        "Moro fora do Brasil"
+      ]
+    },
+    {
+      "id": "p5",
+      "numero": 5,
+      "tipo": "unica",
+      "obrigatoria": true,
+      "titulo": "Quanto entra por mês *na sua casa?*",
+      "ajuda": "Some a renda de todo mundo que mora com você.",
+      "opcoes": [
+        "Até R$ 2.000",
+        "R$ 2.001 a R$ 4.000",
+        "R$ 4.001 a R$ 8.000",
+        "R$ 8.001 a R$ 16.000",
+        "Mais de R$ 16.000",
+        "Prefiro não dizer"
+      ]
+    },
+    {
+      "id": "p6",
+      "numero": 6,
+      "tipo": "unica",
+      "obrigatoria": true,
+      "titulo": "Hoje *você:*",
+      "ajuda": "Escolha a que mais se parece com o seu mês.",
+      "opcoes": [
+        "A renda não cobre as contas do mês",
+        "Tenho contas em atraso",
+        "Pago tudo, mas chego no fim do mês no zero",
+        "Sobra um pouco, mas não consigo guardar",
+        "Sobra e eu guardo ou invisto"
+      ],
+      "blocos": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ]
+    },
+    {
+      "id": "p7",
+      "numero": 7,
+      "tipo": "unica",
+      "obrigatoria": true,
+      "titulo": "Você organiza o dinheiro por conta própria ou *com alguém (cônjuge, família)?*",
+      "opcoes": [
+        "Por conta própria",
+        "Com alguém (cônjuge, família)"
+      ],
+      "blocos": [
+        "P1",
+        "P2"
+      ]
+    },
+    {
+      "id": "p8",
+      "numero": 8,
+      "tipo": "unica",
+      "obrigatoria": true,
+      "titulo": "No último mês, quantas vezes comprou algo *e depois se arrependeu?*",
+      "opcoes": [
+        "Nenhuma",
+        "1 ou 2",
+        "3 a 5",
+        "Mais de 5"
+      ],
+      "blocos": [
+        "A1",
+        "A2",
+        "A3",
+        "A4"
+      ],
+      "no_retrato": [
+        "Nenhuma vez no último mês",
+        "1 ou 2 vezes no último mês",
+        "3 a 5 vezes no último mês",
+        "Mais de 5 vezes no último mês"
+      ]
+    },
+    {
+      "id": "p9",
+      "numero": 9,
+      "tipo": "aberta",
+      "obrigatoria": false,
+      "titulo": "Na última vez, o que estava sentindo *antes da compra?*",
+      "ajuda": "Pense na última compra que deu arrependimento. Essa resposta não entra no seu Retrato.",
+      "rotulo": "Sua resposta",
+      "pular_se": {
+        "p8": "Nenhuma"
+      }
+    },
+    {
+      "id": "p10",
+      "numero": 10,
+      "tipo": "varias",
+      "obrigatoria": true,
+      "titulo": "O que você já tentou para *organizar o dinheiro?*",
+      "ajuda": "Pode marcar mais de uma.",
+      "opcoes": [
+        "App",
+        "Planilha",
+        "Caderno",
+        "Curso",
+        "Livro",
+        "Conversa com alguém"
+      ],
+      "exclusiva": "Nada"
+    },
+    {
+      "id": "p11",
+      "numero": 11,
+      "tipo": "unica",
+      "obrigatoria": true,
+      "titulo": "Quanto tempo *você usou?*",
+      "ajuda": "Pense no que você usou por mais tempo.",
+      "opcoes": [
+        "Ainda uso",
+        "Menos de 1 mês",
+        "De 1 a 3 meses",
+        "Mais de 3 meses"
+      ],
+      "pular_se": {
+        "p10": "Nada"
+      }
+    },
+    {
+      "id": "p12",
+      "numero": 12,
+      "tipo": "unica",
+      "obrigatoria": true,
+      "titulo": "Já pagou por algo para *organizar o dinheiro?*",
+      "ajuda": "Some tudo: curso, mentoria, app, livro, consultoria.",
+      "opcoes": [
+        "Não, nunca paguei",
+        "Sim, até R$ 100",
+        "Sim, de R$ 101 a R$ 500",
+        "Sim, mais de R$ 500"
+      ]
+    }
+  ]
+}

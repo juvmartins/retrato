@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFD21F">
+<meta name="color-scheme" content="light">
+<title>Retrato do dinheiro · Mais do que a Conta</title>
+<meta name="description" content="Responda 11 perguntas sobre como o dinheiro anda hoje e receba o seu Retrato do dinheiro, na tela e por e-mail.">
+<meta property="og:title" content="Responda e receba seu Retrato do dinheiro">
+<meta property="og:description" content="11 perguntas, cerca de 3 minutos. Não pedimos CPF nem dados de banco.">
+<meta property="og:image" content="https://maisdoqueaconta.github.io/assets/icone-512.png">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icone-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/icone-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,500..900,100,1;1,9..144,800,100,1&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/*
+VOICE: calmo, direto, uma pergunta por vez, como os posts da marca.
+IDEA: um caderno de contas com capa amarela; o Retrato é a página que a pessoa leva.
+PICTURE: a própria tela de pergunta e o Retrato montado; nada desenhado além da marca.
+COLOUR and TYPE: gema, tinta, papel; Fraunces (SOFT 100, WONK 1) + IBM Plex Mono.
+LAYOUT: celular primeiro, 390 px; no computador, coluna central nas perguntas e lateral no Retrato.
+*/
+:root{
+  --gema:#FFD21F;--tinta:#161513;--papel:#FBF8F1;--lapis:#5E5A54;--linha:#8A857C;
+  --papel2:#F2EDE2;--trilha:#DCD5C7;--desativado:#E7E0D1;--pressionado:#2E2C29;--placeholder:#77726A;
+  --serif:'Fraunces',Georgia,serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--serif);font-variation-settings:'SOFT' 100,'WONK' 1;font-size:17px;line-height:26px;font-weight:500;overflow-x:clip;-webkit-font-smoothing:antialiased}
+i,em{font-style:italic;font-weight:800}
+p{margin:0}
+a{color:var(--tinta)}
+button{font:inherit;color:inherit}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mono{font-family:var(--mono)}
+:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+h1:focus,h2:focus{outline:none}
+
+/* tela */
+.tela{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.coluna{width:100%;max-width:600px;margin:0 auto}
+.conteudo.curto{flex:0 0 auto}
+.conteudo{flex:1;padding:28px 24px 24px;display:flex;flex-direction:column;gap:24px}
+.cab{display:flex;flex-direction:column;gap:10px}
+.titulo-p{margin:0;font-size:32px;line-height:35px;font-weight:900;letter-spacing:-.025em;text-wrap:balance}
+.titulo-p.m{font-size:30px;line-height:33px}
+.titulo-p.l{font-size:28px;line-height:31px}
+.ajuda{font-family:var(--mono);font-size:13px;line-height:18px;color:var(--lapis);font-weight:400}
+.selo{align-self:flex-start;font-family:var(--mono);font-size:12px;font-weight:600;line-height:16px;background:var(--papel2);border-radius:6px;padding:4px 8px}
+
+/* barra do topo */
+.barra{padding:16px 24px 8px;display:flex;gap:12px;align-items:center}
+.voltar{all:unset;box-sizing:border-box;width:44px;height:44px;flex:none;border:1.5px solid var(--tinta);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.voltar:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+.progresso{flex:1;display:flex;gap:3px}
+.progresso span{flex:1;height:6px;border-radius:3px;background:var(--trilha)}
+.progresso span.feito{background:var(--tinta)}
+.progresso span.agora{background:var(--gema);box-shadow:inset 0 0 0 1.5px var(--tinta)}
+.contador{font-family:var(--mono);font-size:13px;font-weight:600;width:44px;text-align:right}
+
+/* rodapé com botão */
+.rodape{position:sticky;bottom:0;z-index:2;background:var(--papel);border-top:1px solid var(--desativado);padding:16px 24px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px}
+.rodape.fluxo{position:static;border-top:0;padding-top:8px}
+.botao{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;width:100%;height:56px;padding:0 12px 0 22px;background:var(--tinta);color:var(--gema);border-radius:12px;font-family:var(--serif);font-variation-settings:'SOFT' 100,'WONK' 1;font-size:18px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.botao:active{background:var(--pressionado)}
+.botao:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+.botao .circ{width:36px;height:36px;border-radius:50%;background:var(--gema);display:flex;align-items:center;justify-content:center;flex:none}
+.botao[aria-disabled=true]{background:var(--desativado);color:var(--lapis);cursor:default}
+.botao[aria-disabled=true] .circ{background:transparent}
+.giro{width:22px;height:22px;border-radius:50%;border:2.5px solid var(--linha);border-top-color:var(--tinta);animation:gira .9s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.link{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;height:44px;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.link:focus-visible{outline:2px solid var(--tinta);outline-offset:3px;border-radius:6px}
+.aviso{font-family:var(--mono);font-size:12px;line-height:17px;color:var(--lapis);font-weight:400}
+
+/* opções */
+.grupo{display:flex;flex-direction:column;gap:10px;border-radius:14px}
+.opcao{all:unset;box-sizing:border-box;display:flex;gap:14px;align-items:center;min-height:60px;padding:12px 14px;border:1.5px solid var(--linha);border-radius:12px;background:var(--papel);cursor:pointer;-webkit-tap-highlight-color:transparent;font-size:16px;line-height:21px;font-weight:500}
+.opcao:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+.opcao .letra{width:28px;height:28px;flex:none;border:1.5px solid var(--tinta);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;font-weight:600}
+.opcao .txt{flex:1}
+.opcao .marca{flex:none;width:22px;height:22px}
+.opcao[aria-checked=true]{background:var(--gema);border:2px solid var(--tinta);padding:11.5px 13.5px;font-weight:600}
+.opcao[aria-checked=true] .letra{background:var(--tinta);color:var(--gema);border-color:var(--tinta)}
+.opcao[aria-checked=false] .marca{visibility:hidden}
+.opcao.compacta{min-height:56px;padding-top:10px;padding-bottom:10px}
+.opcao.compacta[aria-checked=true]{padding-top:9.5px;padding-bottom:9.5px}
+.grupo.erro .opcao{background:var(--papel2);border:2px solid var(--tinta);padding:11.5px 13.5px}
+.grupo.erro .opcao[aria-checked=true]{background:var(--gema)}
+.grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.multi{min-height:56px;justify-content:space-between;gap:10px}
+.multi .caixa{width:24px;height:24px;flex:none;border:1.5px solid var(--tinta);border-radius:6px;display:flex;align-items:center;justify-content:center}
+.multi[aria-checked=true] .caixa{background:var(--tinta)}
+.multi[aria-checked=false] .caixa svg{display:none}
+.ou{display:flex;gap:12px;align-items:center;margin:6px 0;font-family:var(--mono);font-size:13px;color:var(--lapis)}
+.ou::before,.ou::after{content:"";flex:1;border-bottom:2px dotted var(--linha)}
+
+/* campos */
+.campo{display:flex;flex-direction:column;gap:6px}
+.campo>.rot{font-size:15px;line-height:20px;font-weight:600}
+.campo>.rot .opc{font-weight:500;color:var(--lapis)}
+.entrada{box-sizing:border-box;width:100%;height:52px;padding:0 16px;border:1.5px solid var(--linha);border-radius:12px;background:var(--papel);color:var(--tinta);font-family:var(--serif);font-variation-settings:'SOFT' 100,'WONK' 1;font-size:17px;font-weight:500;-webkit-appearance:none;appearance:none}
+textarea.entrada{height:auto;min-height:120px;padding:14px 16px;line-height:25px;resize:none}
+select.entrada{padding-right:48px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23161513' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+.entrada::placeholder{color:var(--placeholder);opacity:1}
+.entrada:focus{outline:none;border:2px solid var(--tinta);box-shadow:0 0 0 4px var(--gema)}
+.entrada[aria-invalid=true]{background:var(--papel2);border:2px solid var(--tinta)}
+.msg-erro{display:flex;gap:8px;align-items:center;font-size:15px;line-height:20px;font-weight:600}
+.msg-erro .ex{width:22px;height:22px;flex:none;border-radius:50%;background:var(--tinta);color:var(--gema);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:14px;font-weight:600}
+.confirma{display:flex;gap:14px;align-items:center;min-height:56px;padding:12px 14px;border:1.5px solid var(--linha);border-radius:12px;background:var(--papel);cursor:pointer;font-size:16px;font-weight:600;line-height:21px}
+.confirma input,.novidades input{width:24px;height:24px;margin:0;accent-color:var(--tinta);flex:none}
+.confirma.erro{background:var(--papel2);border:2px solid var(--tinta)}
+.novidades{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:var(--papel2);border-radius:12px;cursor:pointer;font-size:15px;line-height:21px}
+.novidades input{width:22px;height:22px;margin-top:1px}
+
+/* marca */
+.assin{display:flex;gap:10px;align-items:center}
+.quad{width:32px;height:32px;background:var(--tinta);border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none}
+.quad.gema{background:var(--gema)}
+.assin .nome{font-size:18px;font-weight:900;letter-spacing:-.02em;line-height:22px}
+.duplo{height:0;border-bottom:6px double var(--tinta)}
+.topo-gema{background:var(--gema);padding:20px 24px 28px;display:flex;flex-direction:column;gap:28px}
+.banner-proto{background:var(--tinta);color:var(--papel);font-family:var(--mono);font-size:12px;line-height:16px;padding:8px 24px;text-align:center}
+
+/* abertura */
+.ab-h1{margin:0;font-size:36px;line-height:38px;font-weight:900;letter-spacing:-.03em;text-wrap:balance}
+.notinha{background:var(--papel2);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;font-family:var(--mono);font-size:13px;line-height:18px;font-weight:400}
+.notinha div{display:flex;gap:8px;align-items:baseline}
+.notinha div::after{content:none}
+.notinha .pont{flex:1;border-bottom:2px dotted var(--linha)}
+.notinha b{font-weight:600}
+.ab-texto{font-size:17px;line-height:25px}
+.ab-redes{display:none}
+
+/* enviando e folha */
+.centro{flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px}
+.env{display:flex;flex-direction:column;gap:28px}
+.env .quad{width:56px;height:56px;border-radius:14px}
+.env h1{margin:0;font-size:34px;line-height:37px;font-weight:900;letter-spacing:-.03em}
+.env .duplo{width:62%;transform-origin:left;animation:risco .6s ease-out both}
+@keyframes risco{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.veu{position:fixed;inset:0;background:rgba(22,21,19,.6);z-index:10;display:flex;align-items:flex-end;justify-content:center}
+.folha{width:100%;max-width:600px;background:var(--papel);border-radius:18px 18px 0 0;padding:12px 24px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px}
+.folha .pega{width:40px;height:4px;border-radius:2px;background:var(--trilha);align-self:center}
+.folha .bola{width:52px;height:52px;border-radius:50%;background:var(--tinta);display:flex;align-items:center;justify-content:center}
+.folha h2{margin:0;font-size:28px;line-height:31px;font-weight:900;letter-spacing:-.025em}
+
+/* retrato */
+.rt-topo{background:var(--gema);padding:20px 24px 28px;display:flex;flex-direction:column;gap:32px}
+.rt-topo .rotulo{font-family:var(--mono);font-size:13px;font-weight:600;line-height:18px}
+.rt-h1{margin:0;font-size:40px;line-height:41px;font-weight:900;letter-spacing:-.03em}
+.faixa{background:var(--tinta);color:var(--papel);padding:14px 24px;display:flex;gap:12px;align-items:center}
+.faixa .ok{width:28px;height:28px;flex:none;border-radius:50%;background:var(--gema);display:flex;align-items:center;justify-content:center}
+.faixa p{font-family:var(--mono);font-size:12px;line-height:17px;font-weight:400;overflow-wrap:anywhere}
+.rt-corpo{display:block}
+.rt-lateral{display:none}
+.rt-intro{padding:32px 24px 8px;display:flex;flex-direction:column;gap:14px}
+.rt-intro .saud{font-size:24px;line-height:28px;font-weight:800;font-style:italic;letter-spacing:-.01em}
+.rt-sec{padding:32px 24px;display:flex;flex-direction:column;gap:16px;border-bottom:2px dotted var(--linha)}
+.rt-sec:last-of-type{border-bottom:0;padding-bottom:40px}
+.rt-sec .lin{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--mono);font-size:12px;font-weight:600;line-height:16px}
+.resp{display:flex;flex-direction:column;gap:4px;padding:10px 12px;background:var(--papel2);border-radius:8px}
+.resp .r1{font-family:var(--mono);font-size:12px;line-height:16px;color:var(--lapis);font-weight:400}
+.resp .r2{font-size:15px;line-height:20px;font-weight:600}
+.rt-sec h2{margin:8px 0 0;font-size:26px;line-height:29px;font-weight:900;letter-spacing:-.02em;text-wrap:balance}
+.passo{background:var(--papel2);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.passo .pl{display:flex;gap:10px;align-items:center;font-family:var(--mono);font-size:12px;font-weight:600}
+.passo .seta{width:24px;height:24px;border-radius:50%;background:var(--tinta);display:flex;align-items:center;justify-content:center;flex:none}
+.rt-fecho{background:var(--gema);padding:36px 24px calc(32px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px}
+.rt-fecho .frase{font-size:20px;line-height:27px;font-weight:600}
+.redes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rede{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border:1.5px solid var(--tinta);border-radius:12px;color:var(--tinta);text-decoration:none;font-family:var(--mono);font-size:13px;font-weight:600;padding:0 6px}
+.rede:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+.rede .ic{width:20px;height:20px;flex:none;display:block}
+.rede .ic.vazio{border:1.5px dashed var(--tinta);border-radius:5px}
+.assinaturas{display:flex;flex-direction:column;gap:4px;padding-top:6px;font-family:var(--mono);font-size:13px;line-height:19px;font-weight:600}
+.rt-fecho .aviso{color:var(--tinta)}
+p,li{text-align:left}
+
+@media (max-width:359px){
+  .redes{grid-template-columns:1fr}
+  .grade{grid-template-columns:1fr}
+}
+@media (min-width:900px){
+  .barra,.conteudo,.rodape{padding-left:0;padding-right:0}
+  .tela-q{padding:0 24px}
+  .tela-q .rodape{border-top:0;position:static;padding-top:8px}
+  .tela-q .conteudo{flex:0 0 auto}
+  .ab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-height:100vh;min-height:100svh}
+  .ab .topo-gema{padding:56px 72px;justify-content:space-between;gap:40px}
+  .ab .assin .quad{width:44px;height:44px}
+  .ab .assin .nome{font-size:24px;line-height:28px}
+  .ab-h1{font-size:72px;line-height:72px;letter-spacing:-.035em}
+  .ab .topo-gema .duplo{border-bottom-width:10px}
+  .ab-redes{display:block;font-family:var(--mono);font-size:14px;font-weight:600;line-height:21px}
+  .ab-dir{padding:56px 72px;display:flex;flex-direction:column;justify-content:center}
+  .ab-dir .pilha{max-width:460px;display:flex;flex-direction:column;gap:28px}
+  .ab-texto{font-size:20px;line-height:30px}
+  .notinha{padding:20px 22px;font-size:14px;line-height:20px;gap:10px}
+  .ab-dir .rodape{position:static;border-top:0;padding:0;background:none}
+  .ab-dir .pilha-rodape{max-width:460px;width:100%}
+  .ab-dir .pilha{width:100%}
+}
+@media (min-width:1100px){
+  .rt-topo{padding:40px 96px 48px;gap:56px}
+  .rt-h1{font-size:88px;line-height:86px;letter-spacing:-.035em}
+  .rt-topo .duplo{border-bottom-width:10px}
+  .rt-topo .assin .quad{width:40px;height:40px}
+  .rt-topo .assin .nome{font-size:22px}
+  .rt-topo .rotulo{display:none}
+  .faixa-movel{display:none}
+  .rt-corpo{display:grid;grid-template-columns:300px minmax(0,1fr);gap:96px;padding:64px 96px 80px;align-items:start}
+  .rt-lateral{display:flex;flex-direction:column;gap:20px;position:sticky;top:24px}
+  .lat-card{background:var(--papel2);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:16px}
+  .lat-card .lt{font-family:var(--mono);font-size:13px;font-weight:600}
+  .lat-item{display:flex;flex-direction:column;gap:4px;padding-top:14px;border-top:2px dotted var(--linha)}
+  .lat-item .a{font-family:var(--mono);font-size:12px;line-height:16px;color:var(--lapis);font-weight:400}
+  .lat-item .b{font-size:16px;line-height:21px;font-weight:600}
+  .lat-faixa{background:var(--tinta);color:var(--papel);border-radius:18px;padding:18px 20px;display:flex;gap:12px;align-items:flex-start}
+  .lat-faixa p{font-family:var(--mono);font-size:13px;line-height:19px;overflow-wrap:anywhere}
+  .lat-faixa .ok{width:26px;height:26px;flex:none;border-radius:50%;background:var(--gema);display:flex;align-items:center;justify-content:center}
+  .rt-artigo{max-width:680px}
+  .rt-intro{padding:0 0 48px;gap:18px}
+  .rt-intro .saud{font-size:32px;line-height:36px}
+  .rt-intro p,.rt-sec p{font-size:20px;line-height:31px}
+  .rt-sec{padding:48px 0;border-bottom:0;border-top:2px dotted var(--linha);gap:20px}
+  .rt-sec .lin{font-size:13px}
+  .rt-sec .resp{display:none}
+  .rt-sec h2{margin:0;font-size:40px;line-height:43px;letter-spacing:-.025em}
+  .passo{padding:24px 26px;gap:12px}
+  .passo .pl{font-size:13px}
+  .rt-fecho{padding:56px 96px 64px}
+  .rt-fecho>*{max-width:680px;margin-left:calc(300px + 96px)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div id="app" aria-live="off"></div>
+<noscript><div style="padding:24px">Para responder, ative o JavaScript do navegador.</div></noscript>
+<script>
+{
+/* ===== Configuração ===== */
+const CONFIG = {
+  // Endereço do Apps Script publicado (Implantar > App da Web). Vazio = protótipo.
+  endpoint: '',
+  site: 'maisdoqueaconta.github.io',
+  chave: 'mdqc-retrato-v1',
+  validadeDias: 7,
+  retratoHoras: 2, // depois disso, o link abre um formulário novo (celular dividido)
+  limiteEnvioMs: 15000
+};
+const PROTOTIPO = !CONFIG.endpoint || location.hostname !== CONFIG.site;
+
+/* ===== Ícones ===== */
+const svgNS = 'http://www.w3.org/2000/svg';
+function icone(paths, {cor = '#161513', tam = 18, traco = 2.6} = {}) {
+  const s = document.createElementNS(svgNS, 'svg');
+  s.setAttribute('width', tam); s.setAttribute('height', tam); s.setAttribute('viewBox', '0 0 24 24');
+  s.setAttribute('fill', 'none'); s.setAttribute('stroke', cor); s.setAttribute('stroke-width', traco);
+  s.setAttribute('stroke-linecap', 'round'); s.setAttribute('stroke-linejoin', 'round'); s.setAttribute('aria-hidden', 'true');
+  for (const d of paths) { const p = document.createElementNS(svgNS, 'path'); p.setAttribute('d', d); s.appendChild(p); }
+  return s;
+}
+const SETA = ['M5 12h14', 'M13 6l6 6-6 6'];
+const VOLTA = ['M19 12H5', 'M11 6l-6 6 6 6'];
+const CHECK = ['M5 12.5l4.5 4.5L19 7.5'];
+const RECARREGA = ['M20 12a8 8 0 1 1-2.3-5.7', 'M20 4v4.5h-4.5'];
+const SEM_WIFI = ['M2 8.8a15 15 0 0 1 4.2-2.6', 'M10.7 5.1A15 15 0 0 1 22 8.8', 'M5 12.6a10 10 0 0 1 5.2-2.5', 'M15.6 11a10 10 0 0 1 3.4 1.6', 'M8.5 16.3a5 5 0 0 1 7 0', 'M12 20h.01', 'M3 3l18 18'];
+
+/* ===== Ajudantes de DOM ===== */
+function el(tag, attrs = {}, ...filhos) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === 'class') n.className = v;
+    else if (k === 'text') n.textContent = v;
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v === true ? '' : v);
+  }
+  for (const f of filhos.flat()) if (f !== null && f !== undefined && f !== false) n.append(f);
+  return n;
+}
+// "Texto com *itálico*" -> nós, sempre como texto
+function rico(txt) {
+  const out = [];
+  String(txt).split(/(\*[^*]+\*)/).forEach(parte => {
+    if (!parte) return;
+    if (parte.startsWith('*') && parte.endsWith('*')) out.push(el('i', {text: parte.slice(1, -1)}));
+    else out.push(document.createTextNode(parte));
+  });
+  return out;
+}
+function plano(txt) { return String(txt).replace(/\*/g, ''); }
+function preencher(txt, dados) { return String(txt).replace(/\{(\w+)\}/g, (_, k) => dados[k] ?? ''); }
+function marcaQuad(tam = 18, gema = false) {
+  const q = el('div', {class: 'quad' + (gema ? ' gema' : ''), 'aria-hidden': 'true'});
+  const s = document.createElementNS(svgNS, 'svg');
+  s.setAttribute('width', tam); s.setAttribute('height', tam); s.setAttribute('viewBox', '0 0 18 18');
+  const cor = gema ? '#161513' : '#FFD21F';
+  const r1 = document.createElementNS(svgNS, 'rect'); r1.setAttribute('x', 6.5); r1.setAttribute('y', 0); r1.setAttribute('width', 5); r1.setAttribute('height', 18); r1.setAttribute('rx', 1); r1.setAttribute('fill', cor);
+  const r2 = document.createElementNS(svgNS, 'rect'); r2.setAttribute('x', 0); r2.setAttribute('y', 6.5); r2.setAttribute('width', 18); r2.setAttribute('height', 5); r2.setAttribute('rx', 1); r2.setAttribute('fill', cor);
+  s.append(r1, r2); q.append(s); return q;
+}
+function assinatura() {
+  return el('div', {class: 'assin'}, marcaQuad(), el('span', {class: 'nome'}, 'Mais do que ', el('i', {text: 'a Conta'})));
+}
+function botao(rotulo, onclick, {id, iconePaths = SETA} = {}) {
+  return el('button', {type: 'button', class: 'botao', id, onclick},
+    el('span', {text: rotulo}),
+    el('span', {class: 'circ', 'aria-hidden': 'true'}, icone(iconePaths)));
+}
+function msgErro(id, texto) {
+  return el('span', {class: 'msg-erro', id, role: 'alert'}, el('span', {class: 'ex', 'aria-hidden': 'true', text: '!'}), texto);
+}
+
+/* ===== Estado ===== */
+let P = null, R = null; // perguntas.json e retrato.json
+const app = document.getElementById('app');
+function novoId() {
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return 'r-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+}
+function estadoNovo() {
+  return {v: 1, etapa: 'abertura', confirma18: false, respostas: {}, contato: {nome: '', email: '', whatsapp: '', novidades: false}, id: novoId(), criado: Date.now(), inicio: null, origem: origem(), enviado: null};
+}
+function carregar() {
+  try {
+    const s = JSON.parse(localStorage.getItem(CONFIG.chave) || 'null');
+    const vale = s && s.v === 1 && (Date.now() - s.criado) < CONFIG.validadeDias * 864e5
+      && !(s.enviado && Date.now() - s.enviado.em > CONFIG.retratoHoras * 36e5);
+    if (vale) return s;
+  } catch (e) {}
+  return estadoNovo();
+}
+let E = carregar();
+function salvar() { try { localStorage.setItem(CONFIG.chave, JSON.stringify(E)); } catch (e) {} }
+function origem() {
+  const q = new URLSearchParams(location.search).get('origem');
+  if (q) return q.slice(0, 30);
+  const ua = navigator.userAgent || '';
+  if (/Instagram/i.test(ua)) return 'instagram';
+  if (/musical_ly|Bytedance|TikTok/i.test(ua)) return 'tiktok';
+  if (/FBAN|FBAV/i.test(ua)) return 'facebook';
+  const ref = document.referrer || '';
+  if (/youtube|youtu\.be/i.test(ref)) return 'youtube';
+  return ref ? 'outro' : 'direto';
+}
+
+/* ===== Fluxo ===== */
+function perguntas() { return P.perguntas; }
+function pergunta(id) { return perguntas().find(q => q.id === id); }
+function visivel(q) {
+  if (!q.pular_se) return true;
+  return !Object.entries(q.pular_se).some(([alvo, valor]) => {
+    const r = E.respostas[alvo];
+    return Array.isArray(r) ? r.includes(valor) : r === valor;
+  });
+}
+function ordem() { return ['abertura', ...perguntas().filter(visivel).map(q => 'q:' + q.id), 'contato']; }
+function ir(etapa) {
+  E.etapa = etapa; salvar(); render(true);
+}
+function proxima() { const o = ordem(); const i = o.indexOf(E.etapa); ir(o[Math.min(i + 1, o.length - 1)]); }
+function anterior() { const o = ordem(); const i = o.indexOf(E.etapa); ir(o[Math.max(i - 1, 0)]); }
+
+/* ===== Telas ===== */
+function render(mudouTela) {
+  app.replaceChildren();
+  if (PROTOTIPO && E.etapa !== 'retrato') app.append(el('div', {class: 'banner-proto', text: P.interface.prototipo}));
+  const et = E.etapa;
+  let tela;
+  if (et === 'abertura') tela = telaAbertura();
+  else if (et.startsWith('q:')) tela = telaPergunta(pergunta(et.slice(2)));
+  else if (et === 'contato') tela = telaContato();
+  else if (et === 'retrato') tela = telaRetrato();
+  else { E = estadoNovo(); return render(true); }
+  app.append(tela);
+  if (mudouTela) {
+    window.scrollTo(0, 0);
+    const h = app.querySelector('h1');
+    if (h) { h.setAttribute('tabindex', '-1'); h.focus({preventScroll: true}); }
+  }
+}
+
+function telaAbertura() {
+  const I = P.interface;
+  let erro = null;
+  const caixa = el('input', {type: 'checkbox', id: 'conf18'});
+  caixa.checked = !!E.confirma18;
+  const rotulo = el('label', {class: 'confirma', for: 'conf18'}, caixa, el('span', {text: I.abertura_confirmacao}));
+  const area = el('div', {class: 'campo'}, rotulo);
+  caixa.addEventListener('change', () => {
+    E.confirma18 = caixa.checked; salvar();
+    if (caixa.checked && erro) { erro.remove(); erro = null; rotulo.classList.remove('erro'); caixa.removeAttribute('aria-invalid'); caixa.removeAttribute('aria-describedby'); }
+  });
+  const comecar = () => {
+    if (!caixa.checked) {
+      if (!erro) { erro = msgErro('erro-18', P.erros.confirmacao); area.append(erro); }
+      rotulo.classList.add('erro'); caixa.setAttribute('aria-invalid', 'true'); caixa.setAttribute('aria-describedby', 'erro-18');
+      caixa.focus(); return;
+    }
+    if (!E.inicio) E.inicio = Date.now();
+    proxima();
+  };
+  const notinha = el('div', {class: 'notinha'}, I.abertura_notinha.map(([a, b]) =>
+    el('div', {}, el('span', {text: a}), el('span', {class: 'pont', 'aria-hidden': 'true'}), el('b', {text: b}))));
+  return el('div', {class: 'tela ab'},
+    el('header', {class: 'topo-gema'},
+      assinatura(),
+      el('div', {class: 'cab', style: 'gap:14px'},
+        el('h1', {class: 'ab-h1'}, rico(I.abertura_titulo)),
+        el('div', {class: 'duplo', 'aria-hidden': 'true'})),
+      el('p', {class: 'ab-redes', text: '@maisdoqueaconta'})),
+    el('div', {class: 'ab-dir', style: 'flex:1;display:flex;flex-direction:column'},
+      el('div', {class: 'pilha conteudo', style: 'gap:20px;padding-bottom:0'},
+        el('p', {class: 'ab-texto', text: I.abertura_apoio}),
+        notinha,
+        area),
+      el('div', {class: 'rodape fluxo pilha-rodape', style: 'gap:4px;padding-top:16px'},
+        botao(I.botao_comecar, comecar),
+        el('p', {class: 'aviso', style: 'margin-top:8px', text: I.aviso}))));
+}
+
+function barraTopo(q) {
+  const I = P.interface;
+  const total = 11;
+  const pos = q ? q.numero - 1 : total;
+  const prog = el('div', {class: 'progresso', role: 'progressbar', 'aria-valuemin': '1', 'aria-valuemax': String(total), 'aria-valuenow': String(pos), 'aria-label': q ? `Pergunta ${pos} de ${total}` : 'Último passo'});
+  for (let i = 1; i <= total; i++) prog.append(el('span', {class: !q ? 'feito' : i < pos ? 'feito' : i === pos ? 'agora' : ''}));
+  const voltar = el('button', {type: 'button', class: 'voltar', 'aria-label': I.botao_voltar, onclick: anterior}, icone(VOLTA, {traco: 2.4}));
+  return el('div', {class: 'barra'}, voltar, prog,
+    el('span', {class: 'contador', text: q ? String(pos).padStart(2, '0') + '/' + total : I.contato_contador}));
+}
+function classeTitulo(t) { const n = plano(t).length; return 'titulo-p' + (n > 60 ? ' l' : n > 28 ? ' m' : ''); }
+
+function telaPergunta(q) {
+  const I = P.interface;
+  const hId = 't-' + q.id;
+  const cab = el('div', {class: 'cab'},
+    q.obrigatoria ? null : el('span', {class: 'selo', text: I.selo_opcional}),
+    el('h1', {class: classeTitulo(q.titulo), id: hId}, rico(q.titulo)),
+    q.ajuda ? el('p', {class: 'ajuda', id: hId + '-a', text: q.ajuda}) : null);
+  const corpo = el('div', {class: 'conteudo'}, cab);
+  let validar = () => true;
+  let rodapeFluxo = false;
+  const erroId = 'erro-' + q.id;
+
+  if (q.tipo === 'unica') {
+    const grupo = el('div', {class: 'grupo', role: 'radiogroup', 'aria-labelledby': hId});
+    let detalheArea = null;
+    const atualizarDetalhe = () => {
+      if (!q.detalhe) return;
+      const mostrar = E.respostas[q.id] === q.detalhe.quando;
+      if (mostrar && !detalheArea) {
+        const ta = el('textarea', {class: 'entrada', id: q.id + '-detalhe', rows: '4', maxlength: '1000', 'aria-describedby': q.id + '-detalhe-a'});
+        ta.value = E.respostas[q.id + '_detalhe'] || '';
+        ta.addEventListener('input', () => { E.respostas[q.id + '_detalhe'] = ta.value.slice(0, 1000); salvar(); });
+        detalheArea = el('label', {class: 'campo', for: q.id + '-detalhe'},
+          el('span', {class: 'rot'}, q.detalhe.rotulo + ' ', el('span', {class: 'opc', text: I.contato_whatsapp_opcional})),
+          ta, el('span', {class: 'ajuda', id: q.id + '-detalhe-a', text: q.detalhe.ajuda}));
+        detalheArea.querySelector('textarea').style.minHeight = '120px';
+        corpo.append(detalheArea);
+      } else if (!mostrar && detalheArea) { detalheArea.remove(); detalheArea = null; }
+    };
+    q.opcoes.forEach((op, i) => {
+      const b = el('button', {type: 'button', class: 'opcao' + (q.opcoes.length >= 6 ? ' compacta' : ''), role: 'radio', 'aria-checked': String(E.respostas[q.id] === op)},
+        el('span', {class: 'letra', 'aria-hidden': 'true', text: String.fromCharCode(65 + i)}),
+        el('span', {class: 'txt', text: op}),
+        el('span', {class: 'marca'}, icone(CHECK, {tam: 22, traco: 2.8})));
+      b.addEventListener('click', () => {
+        E.respostas[q.id] = op; salvar();
+        grupo.querySelectorAll('.opcao').forEach(o => o.setAttribute('aria-checked', String(o === b)));
+        limparErro(grupo, erroId); atualizarDetalhe();
+      });
+      grupo.append(b);
+    });
+    teclasRadio(grupo);
+    corpo.append(grupo);
+    atualizarDetalhe();
+    rodapeFluxo = !!q.detalhe;
+    validar = () => {
+      if (!q.obrigatoria || E.respostas[q.id]) return true;
+      mostrarErro(grupo, erroId, P.erros.unica, corpo); return false;
+    };
+  }
+
+  if (q.tipo === 'varias') {
+    const sel = new Set(Array.isArray(E.respostas[q.id]) ? E.respostas[q.id] : []);
+    const grupo = el('div', {class: 'grupo', role: 'group', 'aria-labelledby': hId});
+    const grade = el('div', {class: 'grade'});
+    const botoes = [];
+    const fazer = (op, exclusiva) => {
+      const b = el('button', {type: 'button', class: 'opcao multi', role: 'checkbox', 'aria-checked': String(sel.has(op))},
+        el('span', {class: 'txt', text: op}),
+        el('span', {class: 'caixa', 'aria-hidden': 'true'}, icone(CHECK, {cor: '#FFD21F', tam: 16, traco: 3.2})));
+      b.addEventListener('click', () => {
+        if (sel.has(op)) sel.delete(op);
+        else {
+          if (exclusiva) sel.clear(); else sel.delete(q.exclusiva);
+          sel.add(op);
+        }
+        E.respostas[q.id] = [...sel]; salvar();
+        botoes.forEach(([o, bt]) => bt.setAttribute('aria-checked', String(sel.has(o))));
+        limparErro(grupo, erroId);
+      });
+      botoes.push([op, b]); return b;
+    };
+    q.opcoes.forEach(op => grade.append(fazer(op, false)));
+    grupo.append(grade);
+    if (q.exclusiva) grupo.append(el('div', {class: 'ou', 'aria-hidden': 'true', text: I.separador_ou}), fazer(q.exclusiva, true));
+    corpo.append(grupo);
+    validar = () => {
+      if (!q.obrigatoria || sel.size) return true;
+      mostrarErro(grupo, erroId, P.erros.varias, corpo); return false;
+    };
+  }
+
+  if (q.tipo === 'lista') {
+    const s = el('select', {class: 'entrada', id: q.id + '-s', 'aria-labelledby': hId});
+    s.append(el('option', {value: '', text: q.vazio}));
+    q.opcoes.forEach(op => { const o = el('option', {value: op, text: op}); if (E.respostas[q.id] === op) o.selected = true; s.append(o); });
+    const campo = el('div', {class: 'campo'}, el('label', {class: 'sr', for: q.id + '-s', text: q.rotulo}), s);
+    s.addEventListener('change', () => {
+      E.respostas[q.id] = s.value; salvar();
+      if (s.value) { s.removeAttribute('aria-invalid'); s.removeAttribute('aria-describedby'); campo.querySelector('.msg-erro')?.remove(); }
+    });
+    corpo.append(campo);
+    validar = () => {
+      if (!q.obrigatoria || s.value) return true;
+      if (!campo.querySelector('.msg-erro')) campo.append(msgErro(erroId, P.erros.unica));
+      s.setAttribute('aria-invalid', 'true'); s.setAttribute('aria-describedby', erroId); s.focus(); return false;
+    };
+  }
+
+  if (q.tipo === 'aberta') {
+    const ta = el('textarea', {class: 'entrada', id: q.id + '-t', rows: '5', maxlength: '1500', 'aria-labelledby': hId, 'aria-describedby': q.ajuda ? hId + '-a' : null});
+    ta.value = E.respostas[q.id] || '';
+    ta.addEventListener('input', () => { E.respostas[q.id] = ta.value.slice(0, 1500); salvar(); });
+    corpo.append(el('label', {class: 'campo', for: q.id + '-t'}, el('span', {class: 'sr', text: q.rotulo}), ta));
+    rodapeFluxo = true;
+  }
+  if (rodapeFluxo) corpo.classList.add('curto');
+
+  const rodape = el('div', {class: 'rodape' + (rodapeFluxo ? ' fluxo' : '')},
+    botao(I.botao_continuar, () => { if (validar()) proxima(); }),
+    !q.obrigatoria ? el('button', {type: 'button', class: 'link', text: I.botao_pular, onclick: () => { E.respostas[q.id] = ''; salvar(); proxima(); }}) : null);
+  return el('div', {class: 'tela tela-q'}, el('div', {class: 'coluna', style: 'display:flex;flex-direction:column;flex:1'}, barraTopo(q), corpo, rodape));
+}
+function teclasRadio(grupo) {
+  grupo.addEventListener('keydown', ev => {
+    const itens = [...grupo.querySelectorAll('.opcao')];
+    const i = itens.indexOf(document.activeElement);
+    if (i < 0) return;
+    let j = null;
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowRight') j = (i + 1) % itens.length;
+    if (ev.key === 'ArrowUp' || ev.key === 'ArrowLeft') j = (i - 1 + itens.length) % itens.length;
+    if (j !== null) { ev.preventDefault(); itens[j].focus(); itens[j].click(); }
+  });
+}
+function mostrarErro(grupo, id, texto, pai) {
+  grupo.classList.add('erro'); grupo.setAttribute('aria-describedby', id);
+  if (!document.getElementById(id)) grupo.before(msgErro(id, texto));
+  const alvo = grupo.querySelector('[aria-checked=true]') || grupo.querySelector('.opcao');
+  alvo && alvo.focus();
+  document.getElementById(id).scrollIntoView({block: 'center'});
+}
+function limparErro(grupo, id) {
+  grupo.classList.remove('erro'); grupo.removeAttribute('aria-describedby');
+  document.getElementById(id)?.remove();
+}
+
+function telaContato() {
+  const I = P.interface, C = E.contato;
+  const nome = el('input', {class: 'entrada', id: 'c-nome', type: 'text', autocomplete: 'given-name', autocapitalize: 'words', enterkeyhint: 'next', maxlength: '60'});
+  const email = el('input', {class: 'entrada', id: 'c-email', type: 'email', inputmode: 'email', autocomplete: 'email', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'next', maxlength: '120', 'aria-describedby': 'c-email-a'});
+  const zap = el('input', {class: 'entrada', id: 'c-zap', type: 'tel', inputmode: 'tel', autocomplete: 'tel-national', placeholder: I.contato_whatsapp_exemplo, enterkeyhint: 'done', maxlength: '17'});
+  const nov = el('input', {type: 'checkbox', id: 'c-nov'});
+  nome.value = C.nome; email.value = C.email; zap.value = mascara(C.whatsapp); nov.checked = !!C.novidades;
+  const cNome = el('label', {class: 'campo', for: 'c-nome'}, el('span', {class: 'rot', text: I.contato_nome}), nome);
+  const ajudaEmail = el('span', {class: 'ajuda', style: 'font-size:12px;line-height:17px', id: 'c-email-a', text: I.contato_email_ajuda});
+  const cEmail = el('label', {class: 'campo', for: 'c-email'}, el('span', {class: 'rot', text: I.contato_email}), email, ajudaEmail);
+  const cZap = el('label', {class: 'campo', for: 'c-zap'}, el('span', {class: 'rot'}, I.contato_whatsapp + ' ', el('span', {class: 'opc', text: I.contato_whatsapp_opcional})), zap);
+  nome.addEventListener('input', () => { C.nome = nome.value; salvar(); if (nome.value.trim()) erroCampo(nome, cNome, null); });
+  email.addEventListener('input', () => { C.email = email.value.trim(); salvar(); if (email.getAttribute('aria-invalid') && emailOk(email.value)) erroCampo(email, cEmail, null); });
+  email.addEventListener('blur', () => { if (email.value.trim()) checarEmail(); });
+  zap.addEventListener('input', () => {
+    const d = zap.value.replace(/\D/g, '').slice(0, 11); C.whatsapp = d; salvar();
+    if (zap.selectionStart === zap.value.length) zap.value = mascara(d);
+  });
+  zap.addEventListener('blur', () => { zap.value = mascara(C.whatsapp); });
+  nov.addEventListener('change', () => { C.novidades = nov.checked; salvar(); });
+  const checarNome = () => { if (nome.value.trim()) return true; erroCampo(nome, cNome, P.erros.nome); return false; };
+  function checarEmail() {
+    const v = email.value.trim();
+    if (!v) { erroCampo(email, cEmail, P.erros.email_vazio); return false; }
+    if (!emailOk(v)) { erroCampo(email, cEmail, P.erros.email_invalido); return false; }
+    erroCampo(email, cEmail, null); return true;
+  }
+  const enviarBt = botao(I.botao_enviar, () => {
+    const okN = checarNome(), okE = checarEmail();
+    if (!okN) { nome.focus(); return; }
+    if (!okE) { email.focus(); return; }
+    enviar(enviarBt);
+  }, {id: 'enviar'});
+  [nome, email, zap].forEach((inp, i, arr) => inp.addEventListener('keydown', ev => {
+    if (ev.key === 'Enter') { ev.preventDefault(); if (i < arr.length - 1) arr[i + 1].focus(); else enviarBt.click(); }
+  }));
+  return el('div', {class: 'tela tela-q'}, el('div', {class: 'coluna', style: 'display:flex;flex-direction:column;flex:1'},
+    barraTopo(null),
+    el('div', {class: 'conteudo curto', style: 'padding-top:20px;gap:16px'},
+      el('h1', {class: 'titulo-p l', style: 'margin-bottom:4px'}, rico(I.contato_titulo)),
+      cNome, cEmail, cZap,
+      el('label', {class: 'novidades', for: 'c-nov'}, nov, el('span', {text: I.contato_novidades}))),
+    el('div', {class: 'rodape fluxo'}, enviarBt)));
+}
+function emailOk(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v).trim()); }
+function mascara(d) {
+  d = String(d || '').replace(/\D/g, '').slice(0, 11);
+  if (!d) return '';
+  if (d.length <= 2) return '(' + d;
+  if (d.length <= 3) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
+  if (d.length <= 7) return `(${d.slice(0, 2)}) ${d.slice(2, 3)} ${d.slice(3)}`;
+  if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+  return `(${d.slice(0, 2)}) ${d.slice(2, 3)} ${d.slice(3, 7)}-${d.slice(7)}`;
+}
+function erroCampo(inp, campo, texto) {
+  const id = inp.id + '-erro';
+  document.getElementById(id)?.remove();
+  const ajuda = inp.id === 'c-email' ? 'c-email-a' : null;
+  if (!texto) { inp.removeAttribute('aria-invalid'); if (ajuda) inp.setAttribute('aria-describedby', ajuda); else inp.removeAttribute('aria-describedby'); return; }
+  inp.setAttribute('aria-invalid', 'true');
+  inp.setAttribute('aria-describedby', ajuda ? id + ' ' + ajuda : id);
+  inp.after(msgErro(id, texto));
+}
+
+/* ===== Envio ===== */
+function blocosDe(resp) {
+  const b = [];
+  for (const id of ['p6', 'p7', 'p8']) {
+    const q = pergunta(id); const i = q.opcoes.indexOf(resp[id]);
+    if (i < 0) return null;
+    b.push(q.blocos[i]);
+  }
+  return b;
+}
+let enviando = false;
+async function enviar(bt) {
+  if (enviando) return;
+  const blocos = blocosDe(E.respostas);
+  if (!blocos) { // falta 6, 7 ou 8: volta para a primeira que falta
+    const falta = ['p6', 'p7', 'p8'].find(id => pergunta(id).opcoes.indexOf(E.respostas[id]) < 0);
+    delete E.respostas[falta]; return ir('q:' + falta);
+  }
+  enviando = true;
+  bt.setAttribute('aria-disabled', 'true');
+  bt.firstChild.textContent = P.interface.botao_enviando;
+  bt.querySelector('.circ').replaceChildren(el('span', {class: 'giro', 'aria-hidden': 'true'}));
+  const timerTela = setTimeout(telaEnviando, 1000);
+  const respostas = {};
+  for (const q of perguntas()) {
+    if (!visivel(q)) continue;
+    if (E.respostas[q.id] !== undefined) respostas[q.id] = E.respostas[q.id];
+    if (q.detalhe && E.respostas[q.id] === q.detalhe.quando && E.respostas[q.id + '_detalhe']) respostas[q.id + '_detalhe'] = E.respostas[q.id + '_detalhe'];
+  }
+  const payload = {
+    id: E.id,
+    respostas,
+    contato: {nome: E.contato.nome.trim().slice(0, 60), email: E.contato.email.trim().toLowerCase(), whatsapp: E.contato.whatsapp, novidades: !!E.contato.novidades},
+    confirma_18: !!E.confirma18,
+    tempo_resposta_seg: E.inicio ? Math.round((Date.now() - E.inicio) / 1000) : null,
+    origem: E.origem,
+    versao_textos: R.versao,
+    indices: {p6: pergunta('p6').opcoes.indexOf(E.respostas.p6), p7: pergunta('p7').opcoes.indexOf(E.respostas.p7), p8: pergunta('p8').opcoes.indexOf(E.respostas.p8)}
+  };
+  let ok = false;
+  try {
+    if (PROTOTIPO) {
+      await new Promise(r => setTimeout(r, 1400));
+      if (navigator.onLine === false) throw new Error('offline');
+      ok = true;
+    } else {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), CONFIG.limiteEnvioMs);
+      const resp = await fetch(CONFIG.endpoint, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(payload), signal: ctrl.signal, redirect: 'follow'});
+      const dados = await resp.json().catch(() => ({}));
+      clearTimeout(t);
+      ok = resp.ok && dados.ok === true;
+    }
+  } catch (e) { ok = false; }
+  clearTimeout(timerTela);
+  enviando = false;
+  if (ok) {
+    E.enviado = {email: payload.contato.email, blocos, em: Date.now()};
+    // depois do envio, o aparelho guarda só o necessário para mostrar o Retrato
+    E.contato = {nome: '', email: '', whatsapp: '', novidades: false};
+    ['p9'].forEach(k => delete E.respostas[k]);
+    ir('retrato');
+  } else {
+    E.etapa = 'contato'; salvar(); render(false);
+    folhaSemInternet();
+  }
+}
+function telaEnviando() {
+  const I = P.interface;
+  app.replaceChildren(el('div', {class: 'tela'}, el('div', {class: 'centro', role: 'status', 'aria-live': 'polite'},
+    el('div', {class: 'env coluna'},
+      marcaQuad(30, true),
+      el('h1', {}, rico(I.enviando_titulo)),
+      el('div', {class: 'duplo', 'aria-hidden': 'true'}),
+      el('p', {text: I.enviando_texto}),
+      el('p', {class: 'aviso', text: preencher(I.enviando_copia, {email: E.contato.email.trim()})})))));
+  const q = app.querySelector('.quad'); q.style.width = '56px'; q.style.height = '56px'; q.style.borderRadius = '14px';
+}
+function folhaSemInternet() {
+  const I = P.interface;
+  const tentar = botao(I.botao_tentar, () => { veu.remove(); const bt = document.getElementById('enviar'); const f = app.querySelector('.tela'); if (f) { f.inert = false; f.removeAttribute('aria-hidden'); } enviar(bt); }, {iconePaths: RECARREGA});
+  const veu = el('div', {class: 'veu'},
+    el('div', {class: 'folha', role: 'alertdialog', 'aria-modal': 'true', 'aria-labelledby': 'sem-conexao', 'aria-describedby': 'sem-conexao-t'},
+      el('div', {class: 'pega', 'aria-hidden': 'true'}),
+      el('div', {class: 'bola', 'aria-hidden': 'true'}, icone(SEM_WIFI, {cor: '#FFD21F', tam: 26, traco: 2.2})),
+      el('div', {class: 'cab'},
+        el('h2', {id: 'sem-conexao'}, rico(I.sem_internet_titulo)),
+        el('p', {id: 'sem-conexao-t', text: I.sem_internet_texto})),
+      tentar));
+  const fundo = app.querySelector('.tela');
+  if (fundo) { fundo.setAttribute('aria-hidden', 'true'); fundo.inert = true; }
+  const fechar = () => { veu.remove(); document.removeEventListener('keydown', esc); if (fundo) { fundo.inert = false; fundo.removeAttribute('aria-hidden'); } document.getElementById('enviar')?.focus(); };
+  const esc = ev => { if (ev.key === 'Escape') fechar(); };
+  document.addEventListener('keydown', esc);
+  veu.addEventListener('click', ev => { if (ev.target === veu) fechar(); });
+  app.append(veu);
+  tentar.focus();
+}
+
+/* ===== Retrato ===== */
+function telaRetrato() {
+  const I = P.interface;
+  const env = E.enviado;
+  const blocos = env.blocos;
+  const faixaTxt = preencher(I.retrato_faixa, {email: env.email});
+  const check = () => icone(CHECK, {tam: 14, traco: 3});
+  const resposta = (s) => {
+    const q = pergunta(s.pergunta); const i = q.opcoes.indexOf(E.respostas[s.pergunta]);
+    return (q.no_retrato && q.no_retrato[i]) || E.respostas[s.pergunta];
+  };
+  const secoes = R.secoes.map((s, k) => {
+    const b = R.blocos[blocos[k]];
+    return el('section', {class: 'rt-sec'},
+      el('div', {class: 'lin'}, el('span', {text: s.rotulo}), el('span', {text: (k + 1) + '/3'})),
+      el('div', {class: 'resp'}, el('span', {class: 'r1', text: I.retrato_sua_resposta}), el('span', {class: 'r2', text: resposta(s)})),
+      el('h2', {text: b.titulo}),
+      b.texto.map(t => el('p', {text: t})),
+      el('div', {class: 'passo'},
+        el('div', {class: 'pl'}, el('span', {class: 'seta', 'aria-hidden': 'true'}, icone(SETA, {cor: '#FFD21F', tam: 12, traco: 3.2})), el('span', {text: I.retrato_passo})),
+        b.passo.map(t => el('p', {text: t}))));
+  });
+  const lateral = el('aside', {class: 'rt-lateral'},
+    el('div', {class: 'lat-card'}, el('p', {class: 'lt', text: I.retrato_lateral}),
+      R.secoes.map((s, k) => el('div', {class: 'lat-item'}, el('span', {class: 'a', text: (k + 1) + ' · ' + s.rotulo}), el('span', {class: 'b', text: resposta(s)})))),
+    el('div', {class: 'lat-faixa'}, el('span', {class: 'ok', 'aria-hidden': 'true'}, check()), el('p', {text: faixaTxt})));
+  const F = R.fechamento;
+  const redes = el('div', {class: 'redes'}, F.redes.map(r => {
+    const ic = el('img', {class: 'ic', src: r.icone, alt: '', width: '20', height: '20'});
+    ic.addEventListener('error', () => ic.replaceWith(el('span', {class: 'ic vazio', 'aria-hidden': 'true'})));
+    return el('a', {class: 'rede', href: r.url, target: '_blank', rel: 'noopener'}, ic, el('span', {text: r.nome}));
+  }));
+  return el('div', {class: 'tela'},
+    el('header', {class: 'rt-topo'},
+      assinatura(),
+      el('div', {class: 'cab', style: 'gap:14px'},
+        el('p', {class: 'rotulo', text: I.retrato_topo}),
+        el('h1', {class: 'rt-h1'}, rico(I.retrato_titulo)),
+        el('div', {class: 'duplo', 'aria-hidden': 'true'}))),
+    el('div', {class: 'faixa faixa-movel'}, el('span', {class: 'ok', 'aria-hidden': 'true'}, check()), el('p', {text: faixaTxt})),
+    el('div', {class: 'rt-corpo'}, lateral,
+      el('article', {class: 'rt-artigo'},
+        el('section', {class: 'rt-intro'},
+          el('p', {class: 'saud', text: R.abertura.saudacao}),
+          R.abertura.paragrafos.map(t => el('p', {text: t}))),
+        secoes)),
+    el('footer', {class: 'rt-fecho'},
+      el('div', {class: 'duplo', 'aria-hidden': 'true'}),
+      el('p', {class: 'frase', text: F.frase}),
+      el('p', {text: F.chamada}),
+      redes,
+      el('div', {class: 'assinaturas'}, F.assinaturas.map(a => el('span', {text: a}))),
+      el('p', {class: 'aviso', text: F.aviso})));
+}
+
+/* ===== Início ===== */
+async function iniciar() {
+  const pega = async (url) => { const r = await fetch(url, {cache: 'no-cache'}); if (!r.ok) throw new Error(url); return r.json(); };
+  try {
+    [P, R] = await Promise.all([pega('textos/perguntas.json'), pega('textos/retrato.json')]);
+    try { localStorage.setItem(CONFIG.chave + '-textos', JSON.stringify({P, R})); } catch (e) {}
+  } catch (e) {
+    try { const c = JSON.parse(localStorage.getItem(CONFIG.chave + '-textos')); P = c.P; R = c.R; } catch (e2) {}
+  }
+  if (!P || !R) {
+    app.replaceChildren(el('div', {class: 'tela'}, el('div', {class: 'centro'}, el('div', {class: 'env coluna'},
+      el('h1', {}, 'Sem internet ', el('i', {text: 'agora'})),
+      el('p', {text: 'Não conseguimos abrir o formulário. Confira a internet e toque em Tentar de novo.'}),
+      botao('Tentar de novo', () => location.reload(), {iconePaths: RECARREGA})))));
+    return;
+  }
+  if (E.etapa !== 'retrato') for (const q of perguntas()) {
+    const r = E.respostas[q.id];
+    if (r === undefined || r === '') continue;
+    const validas = q.exclusiva ? [...q.opcoes, q.exclusiva] : (q.opcoes || null);
+    if (!validas) continue;
+    if (Array.isArray(r)) E.respostas[q.id] = r.filter(x => validas.includes(x));
+    else if (!validas.includes(r)) delete E.respostas[q.id];
+  }
+  if (E.etapa === 'retrato' && !E.enviado) E.etapa = 'contato';
+  if (E.etapa.startsWith('q:') && !pergunta(E.etapa.slice(2))) E.etapa = 'abertura';
+  render(false);
+}
+window.addEventListener('pageshow', ev => { if (ev.persisted) render(false); });
+iniciar();
+}
+</script>
+</body>
+</html>
