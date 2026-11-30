@@ -219,7 +219,7 @@ ${p(F.chamada)}
 <p style="margin:0;font-family:${sans};font-size:12px;line-height:18px;color:#5E5A54;">${esc(F.aviso)}</p>
 </td></tr></table></td></tr>
 <tr><td class="px" style="background:#F2EDE2;padding:24px 40px 32px;">
-<p style="margin:0 0 10px;font-family:${sans};font-size:12px;line-height:18px;color:#5E5A54;">${esc(R.email.rodape)}</p>
+<p style="margin:0 0 10px;font-family:${sans};font-size:12px;line-height:18px;color:#5E5A54;">${esc(R.email.rodape).replace(/sair(?=”)/, `<a href="mailto:${esc(R.email.endereco)}?subject=sair&amp;body=sair" style="color:#161513;text-decoration:underline;">sair</a>`)}</p>
 <p style="margin:0;font-family:${sans};font-size:12px;line-height:18px;"><a href="mailto:${esc(R.email.endereco)}" style="color:#161513;">${esc(R.email.endereco)}</a></p>
 </td></tr>
 </table></td></tr></table>
@@ -235,7 +235,8 @@ ${p(F.chamada)}
 function lerSair() {
   const rotulo = GmailApp.getUserLabelByName(ROTULO_SAIR) || GmailApp.createLabel(ROTULO_SAIR);
   const eu = Session.getEffectiveUser().getEmail().toLowerCase();
-  const fios = GmailApp.search(`subject:"Retrato do dinheiro" newer_than:14d -label:${ROTULO_SAIR}`, 0, 200);
+  // respostas ao Retrato e também e-mails novos com "sair" (ex.: o link do rodapé)
+  const fios = GmailApp.search(`-from:me newer_than:14d -label:${ROTULO_SAIR} (subject:"Retrato do dinheiro" OR sair)`, 0, 200);
   const aba = aba_(ABA), sair = aba_(ABA_SAIR);
   for (const fio of fios) {
     let achou = false;
@@ -243,7 +244,9 @@ function lerSair() {
       const de = (m.getFrom().match(/<([^>]+)>/) || [null, m.getFrom()])[1].trim().toLowerCase();
       if (de === eu) continue;
       const corpo = m.getPlainBody().split(/\n(?:Em .+escreveu:|On .+wrote:|-{2,}|>)/)[0];
-      if (!/(^|[^a-zà-ú])sair([^a-zà-ú]|$)/i.test(corpo.slice(0, 300))) continue;
+      const pediu = /^\s*(re:\s*)?sair\s*$/i.test(m.getSubject() || '')
+        || /(^|[^a-zà-ú])sair([^a-zà-ú]|$)/i.test(corpo.slice(0, 300));
+      if (!pediu) continue;
       achou = true;
       sair.appendRow([new Date(), de]);
       const ult = aba.getLastRow();
