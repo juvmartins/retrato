@@ -14,6 +14,7 @@
  */
 
 const SITE = 'https://maisdoqueaconta.github.io';
+const RAW = 'https://raw.githubusercontent.com/maisdoqueaconta/maisdoqueaconta.github.io/main';
 const REMETENTE_NOME = 'Mais do que a Conta';
 const ABA = 'respostas';
 const ABA_ERROS = 'erros';
@@ -267,7 +268,9 @@ function textos_() {
       if (r.getResponseCode() !== 200) throw new Error(url + ' ' + r.getResponseCode());
       return JSON.parse(r.getContentText('UTF-8'));
     };
-    const T = {P: pega(SITE + '/textos/perguntas.json'), R: pega(SITE + '/textos/retrato.json')};
+    // primeiro o site; se o GitHub Pages falhar, o arquivo direto do repositório
+    const pega2 = arq => { try { return pega(SITE + '/textos/' + arq); } catch (e1) { return pega(RAW + '/textos/' + arq); } };
+    const T = {P: pega2('perguntas.json'), R: pega2('retrato.json')};
     const s = JSON.stringify(T);
     cache.put('textos', s, 600);
     aba.getRange(1, 1, 1, 2).setValues([[new Date(), s]]);
